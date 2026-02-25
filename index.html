@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nezhat Institute · Endometriosis Care Pathway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1A1A2E;
+  --ink2:#3D3D5C;
+  --mid:#7B7B9B;
+  --pale:#E8E6F0;
+  --bg:#F7F6FB;
+  --white:#FFFFFF;
+  --sage:#5B7F6E;
+  --sage-l:#EAF2EE;
+  --sage-d:#3D6055;
+  --gold:#C4965A;
+  --gold-l:#FBF3E8;
+  --red:#C0392B;
+  --red-l:#FDECEA;
+  --amber:#D4850A;
+  --amber-l:#FEF6E4;
+  --border:#E2E0EE;
+  --radius:16px;
+  --shadow:0 2px 20px rgba(26,26,46,0.08);
+}
+html,body{height:100%;background:var(--bg);font-family:'Outfit',sans-serif;color:var(--ink)}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+
+/* ── SETUP ── */
+#screen-setup{align-items:center;justify-content:center;padding:2rem;background:linear-gradient(160deg,#F0EEF8 0%,#EAF2EE 100%)}
+.setup-wrap{width:100%;max-width:520px}
+.brand{text-align:center;margin-bottom:2.5rem}
+.brand-mark{width:60px;height:60px;background:var(--sage);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;box-shadow:0 8px 24px rgba(91,127,110,0.3)}
+.brand-mark svg{width:30px;height:30px;fill:white}
+.brand h1{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:500;color:var(--ink);letter-spacing:-0.02em;line-height:1.2}
+.brand p{color:var(--mid);font-size:0.85rem;font-weight:300;margin-top:0.3rem}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:24px;padding:2.5rem;box-shadow:var(--shadow)}
+.card h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;margin-bottom:0.4rem}
+.card .sub{color:var(--mid);font-size:0.85rem;font-weight:300;line-height:1.6;margin-bottom:2rem}
+
+.field{margin-bottom:1.2rem}
+.field label{display:block;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);margin-bottom:0.45rem}
+.field input,.field select,.field textarea{width:100%;padding:0.8rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:'Outfit',sans-serif;font-size:0.88rem;color:var(--ink);background:var(--bg);transition:border-color 0.2s,box-shadow 0.2s;appearance:none}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(91,127,110,0.1)}
+.sel-wrap{position:relative}
+.sel-wrap::after{content:'↓';position:absolute;right:1rem;top:50%;transform:translateY(-50%);color:var(--mid);pointer-events:none;font-size:0.8rem}
+.field .hint{font-size:0.75rem;color:var(--mid);margin-top:0.35rem;line-height:1.5}
+.field .hint a{color:var(--sage-d)}
+
+.btn-primary{width:100%;padding:0.95rem;background:var(--sage);color:white;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.1s;letter-spacing:0.01em;margin-top:0.5rem}
+.btn-primary:hover{background:var(--sage-d)}
+.btn-primary:active{transform:scale(0.99)}
+.legal{font-size:0.72rem;color:var(--mid);text-align:center;margin-top:1.25rem;line-height:1.7;padding:0 0.5rem}
+
+/* ── MAIN APP ── */
+#screen-app{background:var(--bg)}
+.app-header{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 1px 12px rgba(26,26,46,0.06)}
+.app-header-left{display:flex;align-items:center;gap:0.75rem}
+.app-logo{width:38px;height:38px;background:var(--sage);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.app-logo svg{width:20px;height:20px;fill:white}
+.app-title h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:500;color:var(--ink)}
+.app-title p{font-size:0.72rem;color:var(--mid);margin-top:1px}
+.week-badge{font-size:0.72rem;font-weight:600;background:var(--sage-l);color:var(--sage-d);padding:0.3rem 0.75rem;border-radius:20px}
+
+/* ── NAV TABS ── */
+.nav-tabs{display:flex;background:var(--white);border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{flex:1;min-width:80px;padding:0.9rem 0.5rem 0.75rem;display:flex;flex-direction:column;align-items:center;gap:0.3rem;border:none;background:transparent;cursor:pointer;font-family:'Outfit',sans-serif;font-size:0.68rem;font-weight:500;color:var(--mid);letter-spacing:0.03em;text-transform:uppercase;border-bottom:2.5px solid transparent;transition:color 0.2s,border-color 0.2s;white-space:nowrap}
+.nav-tab svg{width:18px;height:18px;fill:currentColor;opacity:0.7}
+.nav-tab.active{color:var(--sage);border-bottom-color:var(--sage)}
+.nav-tab.active svg{opacity:1}
+
+/* ── PANEL CONTENT ── */
+.panel{display:none;flex:1;overflow-y:auto;padding:1.5rem;animation:fadeUp 0.3s ease}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── PANEL: TRIAGE ── */
+.triage-intro{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.triage-intro h2{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500;margin-bottom:0.4rem}
+.triage-intro p{font-size:0.85rem;color:var(--mid);line-height:1.65}
+
+.symptom-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.25rem}
+.symptom-chip{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:0.85rem 0.75rem;cursor:pointer;transition:all 0.15s;display:flex;flex-direction:column;align-items:center;gap:0.4rem;text-align:center}
+.symptom-chip:hover{border-color:var(--sage);background:var(--sage-l)}
+.symptom-chip.selected{border-color:var(--sage);background:var(--sage-l);box-shadow:0 0 0 3px rgba(91,127,110,0.12)}
+.symptom-chip .chip-icon{font-size:1.4rem}
+.symptom-chip .chip-label{font-size:0.75rem;font-weight:500;color:var(--ink);line-height:1.3}
+
+.severity-row{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+.severity-row h4{font-size:0.8rem;font-weight:600;color:var(--mid);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.75rem}
+.severity-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(to right,var(--sage),var(--amber),var(--red));outline:none;cursor:pointer}
+.severity-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--white);border:2.5px solid var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.severity-labels{display:flex;justify-content:space-between;margin-top:0.4rem;font-size:0.7rem;color:var(--mid)}
+
+.additional-field{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+.additional-field h4{font-size:0.8rem;font-weight:600;color:var(--mid);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.75rem}
+.additional-field textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:0.75rem;font-family:'Outfit',sans-serif;font-size:0.85rem;color:var(--ink);background:var(--bg);resize:none;height:80px;line-height:1.5}
+.additional-field textarea:focus{outline:none;border-color:var(--sage)}
+
+.triage-result{border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;animation:fadeUp 0.3s ease}
+.triage-result.red{background:var(--red-l);border:1.5px solid var(--red)}
+.triage-result.amber{background:var(--amber-l);border:1.5px solid var(--amber)}
+.triage-result.green{background:var(--sage-l);border:1.5px solid var(--sage)}
+.triage-result .result-label{font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem}
+.triage-result.red .result-label{color:var(--red)}
+.triage-result.amber .result-label{color:var(--amber)}
+.triage-result.green .result-label{color:var(--sage-d)}
+.triage-result h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;margin-bottom:0.6rem}
+.triage-result p{font-size:0.85rem;line-height:1.65;color:var(--ink2)}
+.triage-result .action-btn{margin-top:1rem;padding:0.65rem 1.25rem;border-radius:8px;border:none;font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:opacity 0.15s}
+.triage-result.red .action-btn{background:var(--red);color:white}
+.triage-result.amber .action-btn{background:var(--amber);color:white}
+.triage-result.green .action-btn{background:var(--sage);color:white}
+
+/* Typing indicator */
+.ai-thinking{display:flex;align-items:center;gap:0.75rem;padding:1rem;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1rem}
+.think-dots{display:flex;gap:5px}
+.think-dots span{width:8px;height:8px;background:var(--sage);border-radius:50%;opacity:0.4;animation:bounce 1.2s infinite}
+.think-dots span:nth-child(2){animation-delay:0.2s}
+.think-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,60%,100%{opacity:0.4;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.think-text{font-size:0.82rem;color:var(--mid);font-style:italic}
+
+/* ── PANEL: TIMELINE ── */
+.timeline-header{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.timeline-header h2{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500;margin-bottom:0.35rem}
+.timeline-header p{font-size:0.85rem;color:var(--mid);line-height:1.6}
+.week-selector{display:flex;gap:0.5rem;overflow-x:auto;padding-bottom:0.25rem;margin-top:1rem;scrollbar-width:none}
+.week-selector::-webkit-scrollbar{display:none}
+.week-btn{flex-shrink:0;padding:0.45rem 0.9rem;border-radius:20px;border:1.5px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:500;color:var(--mid);cursor:pointer;transition:all 0.15s}
+.week-btn.active,.week-btn:hover{background:var(--sage);border-color:var(--sage);color:white}
+.week-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:1rem;box-shadow:var(--shadow)}
+.week-card-header{background:var(--sage);padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.week-card-header h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:white}
+.week-card-header .week-tag{font-size:0.72rem;font-weight:600;background:rgba(255,255,255,0.2);color:white;padding:0.25rem 0.65rem;border-radius:20px}
+.week-card-body{padding:1.5rem}
+.timeline-section{margin-bottom:1.25rem}
+.timeline-section:last-child{margin-bottom:0}
+.timeline-section h4{font-size:0.75rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--mid);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.timeline-section h4::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sage);display:inline-block}
+.timeline-item{font-size:0.85rem;color:var(--ink2);line-height:1.6;padding:0.5rem 0;border-bottom:1px solid var(--pale)}
+.timeline-item:last-child{border-bottom:none}
+.timeline-item strong{color:var(--ink);font-weight:600}
+.flag-item{background:var(--red-l);border-left:3px solid var(--red);padding:0.6rem 0.8rem;border-radius:0 8px 8px 0;margin:0.4rem 0;font-size:0.82rem;color:var(--red);font-weight:500}
+
+/* ── PANEL: MESSAGE ── */
+.msg-intro{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.msg-intro h2{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500;margin-bottom:0.35rem}
+.msg-intro p{font-size:0.85rem;color:var(--mid);line-height:1.65}
+.msg-form{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem}
+.msg-form h4{font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--mid);margin-bottom:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem}
+.form-row.full{grid-template-columns:1fr}
+.form-field label{display:block;font-size:0.72rem;font-weight:600;color:var(--mid);margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.05em}
+.form-field select,.form-field textarea,.form-field input{width:100%;padding:0.65rem 0.85rem;border:1.5px solid var(--border);border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.83rem;color:var(--ink);background:var(--bg);appearance:none}
+.form-field select:focus,.form-field textarea:focus,.form-field input:focus{outline:none;border-color:var(--sage)}
+.form-field textarea{resize:none;height:70px;line-height:1.5}
+.generated-msg{background:var(--bg);border:1.5px solid var(--sage);border-radius:var(--radius);padding:1.5rem;position:relative}
+.generated-msg .msg-label{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--sage-d);margin-bottom:0.75rem}
+.generated-msg pre{font-family:'Outfit',sans-serif;font-size:0.83rem;line-height:1.7;color:var(--ink2);white-space:pre-wrap;word-wrap:break-word}
+.copy-btn{margin-top:1rem;padding:0.6rem 1.2rem;background:var(--sage);color:white;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:0.4rem}
+.copy-btn.copied{background:var(--sage-d)}
+
+/* ── PANEL: ADJUNCTS ── */
+.adjunct-intro{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.adjunct-intro h2{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500;margin-bottom:0.35rem}
+.adjunct-intro p{font-size:0.85rem;color:var(--mid);line-height:1.65}
+.evidence-key{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem}
+.ev-badge{font-size:0.68rem;font-weight:600;padding:0.25rem 0.6rem;border-radius:20px}
+.ev-strong{background:#E8F5E9;color:#2E7D32}
+.ev-moderate{background:#FFF8E1;color:#F57F17}
+.ev-early{background:#EDE7F6;color:#4527A0}
+.ev-avoid{background:var(--red-l);color:var(--red)}
+
+.adjunct-category{margin-bottom:1.5rem}
+.adjunct-category h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--ink);margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid var(--pale)}
+.adjunct-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.1rem;margin-bottom:0.65rem;display:flex;gap:1rem;align-items:flex-start}
+.adjunct-card .adj-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}
+.adjunct-card .adj-body{flex:1}
+.adjunct-card .adj-title{font-size:0.9rem;font-weight:600;color:var(--ink);margin-bottom:0.2rem;display:flex;align-items:center;gap:0.5rem}
+.adjunct-card .adj-desc{font-size:0.8rem;color:var(--ink2);line-height:1.6}
+.adjunct-card .adj-timing{font-size:0.72rem;color:var(--mid);margin-top:0.35rem;font-style:italic}
+.adj-avoid{background:var(--red-l);border-color:#FFCDD2}
+
+/* Shared */
+.section-heading{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--ink);margin-bottom:0.75rem}
+.loading-bar{height:3px;background:linear-gradient(90deg,var(--sage),var(--gold),var(--sage));background-size:200%;animation:shimmer 1.5s infinite;border-radius:2px;margin-bottom:1rem}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Responsive */
+@media(max-width:400px){
+  .symptom-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════ SETUP ══════════════════════════════════ -->
+<div id="screen-setup" class="screen active">
+  <div class="setup-wrap">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <h1>Nezhat Institute<br>Care Pathway</h1>
+      <p>Laparoscopic Excision · Post-Operative Support</p>
+    </div>
+
+    <div class="card">
+      <h2>Begin your care session</h2>
+      <p class="sub">This tool provides personalized guidance for your recovery from endometriosis excision surgery performed at the Nezhat Institute.</p>
+
+      <div class="field">
+        <label>Your First Name</label>
+        <input type="text" id="s-name" placeholder="e.g. Sarah">
+      </div>
+      <div class="field">
+        <label>Surgery Date</label>
+        <input type="date" id="s-date">
+      </div>
+      <div class="field">
+        <label>Procedure Details (optional)</label>
+        <div class="sel-wrap">
+          <select id="s-procedure">
+            <option value="standard">Laparoscopic Excision — Standard</option>
+            <option value="deep">Deep Infiltrating Endometriosis (DIE) Excision</option>
+            <option value="bowel">Excision with Bowel Involvement</option>
+            <option value="bladder">Excision with Bladder/Ureter Involvement</option>
+            <option value="diaphragm">Diaphragmatic Endometriosis Excision</option>
+            <option value="cystectomy">Excision + Ovarian Cystectomy</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Anthropic API Key</label>
+        <input type="password" id="s-key" placeholder="sk-ant-...">
+        <p class="hint">Used only to power AI responses. Never stored. Get yours at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
+      </div>
+
+      <button class="btn-primary" onclick="initApp()">Open My Care Pathway →</button>
+      <p class="legal">This tool provides general educational guidance and does not constitute medical advice. For urgent concerns, call the Nezhat Institute at (650) 327-8778. For emergencies, call 911.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ APP ══════════════════════════════════ -->
+<div id="screen-app" class="screen">
+
+  <div class="app-header">
+    <div class="app-header-left">
+      <div class="app-logo">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <div class="app-title">
+        <h3 id="header-name">Care Pathway</h3>
+        <p>Nezhat Institute · Excision Recovery</p>
+      </div>
+    </div>
+    <span class="week-badge" id="header-week">—</span>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('triage')" id="tab-triage">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+      Triage
+    </button>
+    <button class="nav-tab" onclick="switchTab('timeline')" id="tab-timeline">
+      <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+      Timeline
+    </button>
+    <button class="nav-tab" onclick="switchTab('message')" id="tab-message">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      Message
+    </button>
+    <button class="nav-tab" onclick="switchTab('adjuncts')" id="tab-adjuncts">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      Adjuncts
+    </button>
+  </div>
+
+  <!-- ── TRIAGE PANEL ── -->
+  <div class="panel active" id="panel-triage">
+    <div class="triage-intro">
+      <h2>How are you feeling today?</h2>
+      <p>Select your symptoms below and I'll help you understand what's happening and what to do. This is powered by AI trained on post-excision recovery protocols.</p>
+    </div>
+
+    <div class="symptom-grid">
+      <div class="symptom-chip" onclick="toggleSymptom(this,'pelvic pain')" data-sym="pelvic pain">
+        <div class="chip-icon">🫀</div>
+        <div class="chip-label">Pelvic Pain</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'shoulder or neck pain')" data-sym="shoulder or neck pain">
+        <div class="chip-icon">💆</div>
+        <div class="chip-label">Shoulder / Neck Pain</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'bloating or gas')" data-sym="bloating or gas">
+        <div class="chip-icon">🫁</div>
+        <div class="chip-label">Bloating / Gas</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'nausea or vomiting')" data-sym="nausea or vomiting">
+        <div class="chip-icon">🤢</div>
+        <div class="chip-label">Nausea / Vomiting</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'vaginal bleeding or discharge')" data-sym="vaginal bleeding or discharge">
+        <div class="chip-icon">🩸</div>
+        <div class="chip-label">Bleeding / Discharge</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'incision site concerns')" data-sym="incision site concerns">
+        <div class="chip-icon">🩹</div>
+        <div class="chip-label">Incision Site</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'urinary symptoms')" data-sym="urinary symptoms">
+        <div class="chip-icon">💧</div>
+        <div class="chip-label">Urinary Symptoms</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'fever or chills')" data-sym="fever or chills">
+        <div class="chip-icon">🌡️</div>
+        <div class="chip-label">Fever / Chills</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'fatigue or weakness')" data-sym="fatigue or weakness">
+        <div class="chip-icon">😴</div>
+        <div class="chip-label">Fatigue</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'constipation or bowel difficulty')" data-sym="constipation or bowel difficulty">
+        <div class="chip-icon">🌀</div>
+        <div class="chip-label">Bowel Issues</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'leg swelling or calf pain')" data-sym="leg swelling or calf pain">
+        <div class="chip-icon">🦵</div>
+        <div class="chip-label">Leg Swelling / Pain</div>
+      </div>
+      <div class="symptom-chip" onclick="toggleSymptom(this,'shortness of breath or chest pain')" data-sym="shortness of breath or chest pain">
+        <div class="chip-icon">🫀</div>
+        <div class="chip-label">Chest / Breathing</div>
+      </div>
+    </div>
+
+    <div class="severity-row">
+      <h4>Overall discomfort level</h4>
+      <input type="range" class="severity-slider" id="severity" min="1" max="10" value="4">
+      <div class="severity-labels"><span>Mild (1)</span><span>Moderate (5)</span><span>Severe (10)</span></div>
+    </div>
+
+    <div class="additional-field">
+      <h4>Anything else to describe?</h4>
+      <textarea id="extra-notes" placeholder="e.g. started this morning, worse when I stand up, had a fever of 100.8°F..."></textarea>
+    </div>
+
+    <button class="btn-primary" onclick="runTriage()" id="triage-btn">Analyze My Symptoms →</button>
+
+    <div id="triage-output" style="margin-top:1.25rem"></div>
+  </div>
+
+  <!-- ── TIMELINE PANEL ── */
+  <div class="panel" id="panel-timeline">
+    <div class="timeline-header">
+      <h2>Your Recovery Timeline</h2>
+      <p>Week-by-week guide for laparoscopic endometriosis excision surgery. Select your current week for personalized guidance.</p>
+      <div class="week-selector" id="week-selector"></div>
+    </div>
+    <div id="timeline-content"></div>
+  </div>
+
+  <!-- ── MESSAGE PANEL ── -->
+  <div class="panel" id="panel-message">
+    <div class="msg-intro">
+      <h2>Message to Clinic Generator</h2>
+      <p>Describe what you're experiencing and this tool will generate a clear, structured message ready to send or read to the Nezhat Institute team.</p>
+    </div>
+
+    <div class="msg-form">
+      <h4>Tell us what's happening</h4>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Urgency</label>
+          <select id="msg-urgency">
+            <option>Routine question</option>
+            <option>Needs attention today</option>
+            <option>Concerning — urgent</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Main symptom</label>
+          <select id="msg-symptom">
+            <option>Pelvic pain</option>
+            <option>Bleeding</option>
+            <option>Incision concern</option>
+            <option>Nausea / vomiting</option>
+            <option>Urinary issue</option>
+            <option>Fever</option>
+            <option>Constipation</option>
+            <option>Fatigue</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-field">
+          <label>Describe in your own words</label>
+          <textarea id="msg-description" placeholder="e.g. I've had increasing pain on my right side since yesterday evening, about 7/10. I haven't had a bowel movement in 3 days..."></textarea>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-field">
+          <label>Current medications</label>
+          <textarea id="msg-meds" placeholder="e.g. Ibuprofen 600mg every 6hrs, Colace daily, Oxycodone as needed (last taken 18hrs ago)..." style="height:55px"></textarea>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="generateMessage()" style="margin-top:0">Generate Clinic Message →</button>
+    </div>
+
+    <div id="message-output"></div>
+  </div>
+
+  <!-- ── ADJUNCTS PANEL ── -->
+  <div class="panel" id="panel-adjuncts">
+    <div class="adjunct-intro">
+      <h2>Adjunct Therapies</h2>
+      <p>Evidence-graded supportive therapies for endometriosis excision recovery. Always discuss with Dr. Nezhat before starting anything new.</p>
+      <div class="evidence-key">
+        <span class="ev-badge ev-strong">● Strong Evidence</span>
+        <span class="ev-badge ev-moderate">● Moderate Evidence</span>
+        <span class="ev-badge ev-early">● Early / Emerging</span>
+        <span class="ev-badge ev-avoid">● Avoid Post-Op</span>
+      </div>
+    </div>
+
+    <div class="adjunct-category">
+      <h3>Pelvic Physical Therapy</h3>
+      <div class="adjunct-card">
+        <div class="adj-icon">🏃‍♀️</div>
+        <div class="adj-body">
+          <div class="adj-title">Pelvic Floor PT <span class="ev-badge ev-strong">Strong Evidence</span></div>
+          <div class="adj-desc">Pelvic floor physical therapy is one of the most supported interventions for post-excision pain management. Addresses muscle guarding, scar tissue mobility, nerve sensitization, and dyspareunia. Can significantly reduce long-term pain recurrence.</div>
+          <div class="adj-timing">⏱ Start: Typically 6–8 weeks post-op, once cleared by Dr. Nezhat</div>
+        </div>
+      </div>
+      <div class="adjunct-card">
+        <div class="adj-icon">🧘</div>
+        <div class="adj-body">
+          <div class="adj-title">Gentle Movement / Walking <span class="ev-badge ev-strong">Strong Evidence</span></div>
+          <div class="adj-desc">Short gentle walks from day 1-2 post-op reduce DVT risk, improve bowel motility, reduce gas pain, and support healing. Avoid straining or high impact. Increase gradually each day as tolerated.</div>
+          <div class="adj-timing">⏱ Start: Day 1-2 post-op (short walks only)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="adjunct-category">
+      <h3>Nutrition & Gut Health</h3>
+      <div class="adjunct-card">
+        <div class="adj-icon">🥦</div>
+        <div class="adj-body">
+          <div class="adj-title">Anti-Inflammatory Diet <span class="ev-badge ev-moderate">Moderate Evidence</span></div>
+          <div class="adj-desc">Mediterranean-style diet with high omega-3 intake (fatty fish, flaxseed), colorful vegetables, and limited processed foods may reduce systemic inflammation associated with endometriosis. Gluten reduction helpful for some patients.</div>
+          <div class="adj-timing">⏱ Start: As soon as diet advanced post-op (week 1+)</div>
+        </div>
+      </div>
+      <div class="adjunct-card">
+        <div class="adj-icon">🦠</div>
+        <div class="adj-body">
+          <div class="adj-title">Probiotics <span class="ev-badge ev-moderate">Moderate Evidence</span></div>
+          <div class="adj-desc">Emerging research suggests gut microbiome dysbiosis may play a role in endometriosis. Probiotics (Lactobacillus strains) may support gut healing post-op, especially after antibiotics. Discuss strain selection with your team.</div>
+          <div class="adj-timing">⏱ Start: Week 1-2 post-op</div>
+        </div>
+      </div>
+      <div class="adjunct-card">
+        <div class="adj-icon">💊</div>
+        <div class="adj-body">
+          <div class="adj-title">Magnesium Glycinate <span class="ev-badge ev-moderate">Moderate Evidence</span></div>
+          <div class="adj-desc">May help with post-operative constipation, muscle tension, and sleep quality. Well-tolerated form. Some evidence for menstrual pain reduction in endo patients. 200-400mg at bedtime, discuss dose with care team.</div>
+          <div class="adj-timing">⏱ Start: Week 1+ (once tolerating oral medications)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="adjunct-category">
+      <h3>Emerging Therapies</h3>
+      <div class="adjunct-card">
+        <div class="adj-icon">🧬</div>
+        <div class="adj-body">
+          <div class="adj-title">Exosome Therapy <span class="ev-badge ev-early">Early / Emerging</span></div>
+          <div class="adj-desc">Mesenchymal stem cell-derived exosomes show early promise for reducing fibrosis and adhesion formation post-excision. Mechanism involves anti-inflammatory signaling and tissue remodeling support. Currently in early clinical study phases.</div>
+          <div class="adj-timing">⏱ Discuss with Dr. Nezhat — not yet standard of care</div>
+        </div>
+      </div>
+      <div class="adjunct-card">
+        <div class="adj-icon">🔬</div>
+        <div class="adj-body">
+          <div class="adj-title">Low-Dose Naltrexone (LDN) <span class="ev-badge ev-early">Early / Emerging</span></div>
+          <div class="adj-desc">LDN at 1.5–4.5mg/night shows early results for central sensitization and chronic pelvic pain in endo patients. Mechanism: glial modulation reducing neuroinflammation. Requires prescription; not appropriate for all patients.</div>
+          <div class="adj-timing">⏱ Discuss at follow-up visit — requires prescriber evaluation</div>
+        </div>
+      </div>
+      <div class="adjunct-card">
+        <div class="adj-icon">💉</div>
+        <div class="adj-body">
+          <div class="adj-title">GLP-1 Receptor Agonists <span class="ev-badge ev-early">Early / Emerging</span></div>
+          <div class="adj-desc">Emerging evidence suggests GLP-1 agonists (semaglutide) may have anti-inflammatory properties relevant to endometriosis. Very early stage — not yet indicated for endo specifically. Discuss if weight management is also a goal.</div>
+          <div class="adj-timing">⏱ Research stage — discuss with Dr. Nezhat</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="adjunct-category">
+      <h3>⚠️ Avoid in Post-Op Period</h3>
+      <div class="adjunct-card adj-avoid">
+        <div class="adj-icon">🚫</div>
+        <div class="adj-body">
+          <div class="adj-title">High-Impact Exercise <span class="ev-badge ev-avoid">Avoid</span></div>
+          <div class="adj-desc">Running, HIIT, heavy lifting (&gt;10 lbs), intense yoga or pilates. Risk of incision disruption, internal bleeding, and pelvic floor strain. Wait until fully cleared — typically 6-8 weeks minimum.</div>
+          <div class="adj-timing">⏱ Not until cleared by Dr. Nezhat at follow-up</div>
+        </div>
+      </div>
+      <div class="adjunct-card adj-avoid">
+        <div class="adj-icon">🛁</div>
+        <div class="adj-body">
+          <div class="adj-title">Baths, Pools, Hot Tubs <span class="ev-badge ev-avoid">Avoid</span></div>
+          <div class="adj-desc">Submerging incisions risks infection while healing. No baths, swimming, hot tubs, or ocean for minimum 2 weeks (longer depending on healing). Showers only — pat incisions dry gently.</div>
+          <div class="adj-timing">⏱ Avoid for minimum 2 weeks post-op</div>
+        </div>
+      </div>
+      <div class="adjunct-card adj-avoid">
+        <div class="adj-icon">🌿</div>
+        <div class="adj-body">
+          <div class="adj-title">Herbal Supplements (unsupervised) <span class="ev-badge ev-avoid">Avoid</span></div>
+          <div class="adj-desc">Many herbal supplements (fish oil, vitamin E, garlic, ginkgo, turmeric at high doses) have anticoagulant properties that can increase bleeding risk. Do not start any new supplements without clearing with the surgical team first.</div>
+          <div class="adj-timing">⏱ Clear all supplements with Dr. Nezhat first</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /screen-app -->
+
+<script>
+// ── STATE ──
+let state = {
+  name:'', surgeryDate:null, procedure:'', apiKey:'',
+  selectedSymptoms:[], daysPostOp:0, weekPostOp:0
+};
+
+// ── INIT ──
+function initApp(){
+  const name = document.getElementById('s-name').value.trim();
+  const date = document.getElementById('s-date').value;
+  const proc = document.getElementById('s-procedure').value;
+  const key  = document.getElementById('s-key').value.trim();
+  if(!date){alert('Please enter your surgery date.');return;}
+  if(!key||!key.startsWith('sk-ant')){alert('Please enter a valid Anthropic API key.');return;}
+  state.name = name||'there';
+  state.surgeryDate = new Date(date+'T12:00:00');
+  state.procedure = proc;
+  state.apiKey = key;
+  const now = new Date();
+  state.daysPostOp = Math.max(0,Math.floor((now-state.surgeryDate)/(1000*60*60*24)));
+  state.weekPostOp = Math.max(1,Math.ceil((state.daysPostOp+1)/7));
+  document.getElementById('header-name').textContent = `${state.name}'s Recovery`;
+  document.getElementById('header-week').textContent = `Week ${state.weekPostOp}`;
+  document.getElementById('screen-setup').classList.remove('active');
+  document.getElementById('screen-app').classList.add('active');
+  buildTimeline();
+}
+
+// ── TAB SWITCHING ──
+function switchTab(tab){
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  document.getElementById('panel-'+tab).classList.add('active');
+}
+
+// ── TRIAGE ──
+function toggleSymptom(el, sym){
+  el.classList.toggle('selected');
+  if(el.classList.contains('selected')){
+    if(!state.selectedSymptoms.includes(sym)) state.selectedSymptoms.push(sym);
+  } else {
+    state.selectedSymptoms = state.selectedSymptoms.filter(s=>s!==sym);
+  }
+}
+
+async function runTriage(){
+  if(state.selectedSymptoms.length===0){alert('Please select at least one symptom.');return;}
+  const severity = document.getElementById('severity').value;
+  const notes = document.getElementById('extra-notes').value;
+  const btn = document.getElementById('triage-btn');
+  btn.disabled = true; btn.textContent = 'Analyzing...';
+  const out = document.getElementById('triage-output');
+  out.innerHTML = `<div class="loading-bar"></div><div class="ai-thinking"><div class="think-dots"><span></span><span></span><span></span></div><div class="think-text">Analyzing your symptoms against post-excision protocols...</div></div>`;
+
+  const prompt = `You are a clinical post-operative care assistant for the Camran Nezhat Institute, specialists in endometriosis excision surgery.
+
+Patient: ${state.name}
+Procedure: Laparoscopic Endometriosis Excision (${state.procedure})
+Days post-op: ${state.daysPostOp} (Week ${state.weekPostOp})
+Reported symptoms: ${state.selectedSymptoms.join(', ')}
+Severity (1-10): ${severity}
+Additional notes: ${notes||'None'}
+
+Analyze these symptoms carefully. Respond in this EXACT JSON format:
+{
+  "urgency": "RED" | "AMBER" | "GREEN",
+  "headline": "short 6-8 word summary",
+  "explanation": "2-3 sentences explaining what these symptoms likely mean in the context of post-excision recovery at this time point",
+  "what_to_do": "clear, specific action steps",
+  "watch_for": "specific warning signs that would escalate urgency",
+  "is_normal": true | false
+}
+
+RED = seek emergency care or call office immediately (serious red flags present)
+AMBER = contact office today or within 24hrs (concerning but not emergency)
+GREEN = expected post-op experience, self-manage with guidance
+
+Be accurate and conservative. Always err on side of caution for red flags like fever >101F, heavy bleeding, DVT/PE signs, rigid abdomen, severe uncontrolled pain, wound infection signs.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':state.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-opus-4-6',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    const data = await res.json();
+    if(data.error){throw new Error(data.error.message);}
+    let raw = data.content[0].text;
+    raw = raw.replace(/```json|```/g,'').trim();
+    const r = JSON.parse(raw);
+    const colors = {RED:'red',AMBER:'amber',GREEN:'green'};
+    const labels = {RED:'⚠️ Urgent — Action Required',AMBER:'⚡ Attention Needed',GREEN:'✓ Within Normal Range'};
+    const actions = {RED:'Call Office Now or Go to ER','AMBER':'Contact Office Today',GREEN:'Self-Manage with Guidance'};
+    const cls = colors[r.urgency]||'green';
+    out.innerHTML = `
+      <div class="triage-result ${cls}">
+        <div class="result-label">${labels[r.urgency]||labels.GREEN}</div>
+        <h3>${r.headline}</h3>
+        <p>${r.explanation}</p>
+        <p style="margin-top:0.75rem"><strong>What to do:</strong> ${r.what_to_do}</p>
+        <p style="margin-top:0.5rem"><strong>Watch for:</strong> ${r.watch_for}</p>
+        ${r.urgency==='RED'?`<button class="action-btn" onclick="alert('Call the Nezhat Institute: (650) 327-8778\\nFor emergencies: 911')">📞 ${actions[r.urgency]}</button>`:`<button class="action-btn" onclick="switchTab('message')">${actions[r.urgency]||actions.GREEN} →</button>`}
+      </div>`;
+  } catch(e){
+    out.innerHTML = `<div class="triage-result amber"><div class="result-label">Error</div><h3>Could not analyze symptoms</h3><p>${e.message}</p></div>`;
+  }
+  btn.disabled=false; btn.textContent='Analyze My Symptoms →';
+}
+
+// ── TIMELINE ──
+const timelineData = {
+  1:{label:'Week 1',tag:'Days 1–7',sections:{
+    'What to Expect':[
+      '<strong>Gas pain & bloating:</strong> CO₂ used during surgery causes referred shoulder and neck pain. This is normal and peaks days 1–3.',
+      '<strong>Fatigue:</strong> Deep fatigue is normal — your body is in significant healing mode. Rest is medicine.',
+      '<strong>Pelvic cramping:</strong> Mild to moderate cramping at incision sites and internally. Should gradually improve.',
+      '<strong>Light spotting:</strong> Light vaginal bleeding/spotting is common, especially if cervix was involved.',
+    ],
+    'Activity':[
+      '<strong>Walking:</strong> Short gentle walks (5-10 min) from day 1-2. Increases each day as tolerated.',
+      '<strong>No lifting</strong> over 10 lbs. No driving while on narcotic medications.',
+      '<strong>Rest when tired</strong> — fatigue is a signal, not weakness.',
+    ],
+    'Wound Care':[
+      '<strong>Shower:</strong> Usually OK at 24-48 hours. Pat incisions dry gently. No scrubbing.',
+      '<strong>No soaking</strong> (bath, pool, ocean) for minimum 2 weeks.',
+      'Steri-strips or glue — leave in place, they fall off on their own.',
+    ],
+    'Pain Management':[
+      'Alternate <strong>ibuprofen 400-600mg</strong> + <strong>Tylenol 500-1000mg</strong> every 6 hours scheduled.',
+      'Use prescribed narcotic for breakthrough pain only — take with food.',
+      '<strong>Stool softener</strong> (Colace 100mg twice daily) — critical while on narcotics.',
+    ],
+    '🚨 Red Flags — Call Immediately':[
+      'Fever >101°F / 38.3°C',
+      'Soaking >1 pad per hour with bright red blood',
+      'Rigid or board-like abdomen',
+      'Severe pain not controlled by medication',
+      'Calf swelling or pain (DVT sign)',
+      'Shortness of breath or chest pain',
+    ]
+  }},
+  2:{label:'Week 2',tag:'Days 8–14',sections:{
+    'What to Expect':[
+      '<strong>Pain improving:</strong> Most patients see significant improvement in pain levels this week.',
+      '<strong>Energy returning slowly:</strong> Still easily fatigued — this is normal.',
+      '<strong>Constipation:</strong> Common due to reduced activity and prior narcotic use. Keep hydrated.',
+      '<strong>Emotional waves:</strong> Post-surgical mood changes and hormonal shifts are common.',
+    ],
+    'Activity':[
+      'Extend walks to 15-20 minutes if comfortable.',
+      '<strong>No driving</strong> until off all narcotics and can perform emergency stop comfortably.',
+      'Light household tasks are OK. Avoid vacuuming, heavy laundry, anything that bears down.',
+    ],
+    'Diet':[
+      'Advance to regular diet as tolerated.',
+      'Avoid gas-producing foods (beans, cruciferous veg, carbonated drinks) if still bloated.',
+      'Prioritize hydration — aim for 8+ glasses of water daily.',
+    ],
+    '🚨 Red Flags':[
+      'Fever >101°F at any point',
+      'Increasing (not decreasing) pain',
+      'Wound opening, redness spreading, or pus',
+      'Unable to keep fluids down >24hrs',
+    ]
+  }},
+  3:{label:'Weeks 3–4',tag:'Days 15–28',sections:{
+    'What to Expect':[
+      '<strong>Significant improvement</strong> expected for most patients by end of week 4.',
+      'Some women experience a <strong>pain flare around week 3</strong> — internal healing and scar tissue can cause temporary setbacks.',
+      'Incisions should be well-closed and fading.',
+    ],
+    'Activity':[
+      'Many patients return to <strong>desk work</strong> by week 2-3.',
+      'Light yoga (restorative, not vinyasa) may be appropriate — no inversions.',
+      'Still avoid heavy lifting, intense core work, high-impact exercise.',
+    ],
+    'Hormonal Symptoms':[
+      'If on hormonal therapy (Orilissa, Lupron, BC), side effects may emerge — discuss with Dr. Nezhat.',
+      'Cycle may be irregular first 1-3 months post-op.',
+    ],
+    '🚨 Red Flags':[
+      'New or worsening pelvic pain (not improving trend)',
+      'Any signs of infection at incisions',
+      'Urinary symptoms (burning, retention, frequency changes)',
+    ]
+  }},
+  5:{label:'Weeks 5–8',tag:'Days 29–56',sections:{
+    'What to Expect':[
+      'Most patients feel <strong>substantially recovered</strong> by 6-8 weeks.',
+      'Internal healing continues for 3-6 months — microscopic tissue remodeling ongoing.',
+      'Nerve sensitization may persist — pelvic PT is key for this phase.',
+    ],
+    'Activity':[
+      'Cleared for most activities at <strong>6-week follow-up</strong> with Dr. Nezhat.',
+      'Return to exercise: start low-impact (swimming, cycling) before running.',
+      '<strong>Sexual activity</strong>: typically cleared at 6-8 weeks post-op by surgeon.',
+    ],
+    'Long-Term':[
+      'Begin pelvic floor PT if not already (highly recommended).',
+      'Anti-inflammatory dietary changes have the most impact now.',
+      'Discuss long-term hormonal management plan with Dr. Nezhat.',
+    ]
+  }}
+};
+
+function buildTimeline(){
+  const sel = document.getElementById('week-selector');
+  const weeks = [{key:1,label:'Week 1'},{key:2,label:'Week 2'},{key:3,label:'Weeks 3–4'},{key:5,label:'Weeks 5–8'}];
+  weeks.forEach(w=>{
+    const btn = document.createElement('button');
+    btn.className='week-btn'+(w.key===1?' active':'');
+    btn.textContent=w.label;
+    btn.onclick=()=>{
+      document.querySelectorAll('.week-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWeek(w.key);
+    };
+    sel.appendChild(btn);
+  });
+  renderWeek(1);
+}
+
+function renderWeek(key){
+  const d = timelineData[key];
+  if(!d) return;
+  let html = `<div class="week-card"><div class="week-card-header"><h3>${d.label}</h3><span class="week-tag">${d.tag}</span></div><div class="week-card-body">`;
+  for(const [section, items] of Object.entries(d.sections)){
+    const isFlag = section.includes('Red Flag');
+    html+=`<div class="timeline-section"><h4>${section}</h4>`;
+    items.forEach(item=>{
+      if(isFlag){html+=`<div class="flag-item">🚨 ${item}</div>`;}
+      else{html+=`<div class="timeline-item">${item}</div>`;}
+    });
+    html+='</div>';
+  }
+  html+='</div></div>';
+  // Highlight current week
+  if(state.weekPostOp===key||(key===3&&state.weekPostOp>=3&&state.weekPostOp<=4)||(key===5&&state.weekPostOp>=5)){
+    html = html.replace('week-card-header','week-card-header" style="background:var(--sage-d');
+  }
+  document.getElementById('timeline-content').innerHTML = html;
+}
+
+// ── MESSAGE GENERATOR ──
+async function generateMessage(){
+  const urgency = document.getElementById('msg-urgency').value;
+  const symptom = document.getElementById('msg-symptom').value;
+  const desc = document.getElementById('msg-description').value.trim();
+  const meds = document.getElementById('msg-meds').value.trim();
+  if(!desc){alert('Please describe what you\'re experiencing.');return;}
+  const out = document.getElementById('message-output');
+  out.innerHTML = `<div class="loading-bar"></div><div class="ai-thinking"><div class="think-dots"><span></span><span></span><span></span></div><div class="think-text">Drafting your clinic message...</div></div>`;
+
+  const prompt = `You are a medical communication assistant for the Nezhat Institute.
+
+Write a clear, professional, clinical message FROM a patient TO their surgical care team. 
+
+Patient: ${state.name}
+Procedure: Laparoscopic Endometriosis Excision (${state.procedure})
+Post-op day: ${state.daysPostOp} (Week ${state.weekPostOp})
+Urgency: ${urgency}
+Main concern: ${symptom}
+Patient description: ${desc}
+Current medications: ${meds||'Not specified'}
+
+Write a structured message in this format:
+- Opening line stating who they are and their procedure/date
+- Clear description of the concern (use clinical but readable language)
+- Relevant details (duration, severity, triggers, what helps/worsens)
+- Current medication use relevant to the concern
+- Specific question or what they need from the team
+
+Keep it under 200 words. Professional but warm. No bullet points — flowing paragraphs. Start with "Hello Nezhat Institute Care Team,"`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':state.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-opus-4-6',max_tokens:500,messages:[{role:'user',content:prompt}]})
+    });
+    const data = await res.json();
+    if(data.error) throw new Error(data.error.message);
+    const msg = data.content[0].text;
+    out.innerHTML = `
+      <div class="generated-msg">
+        <div class="msg-label">✓ Message Ready to Send</div>
+        <pre id="clinic-msg">${msg}</pre>
+        <button class="copy-btn" onclick="copyMessage()">📋 Copy Message</button>
+      </div>
+      <p style="font-size:0.75rem;color:var(--mid);margin-top:0.75rem;text-align:center">Review before sending. You can copy and paste into MyChart, email, or read aloud when calling.</p>`;
+  } catch(e){
+    out.innerHTML = `<div style="padding:1rem;color:var(--red);font-size:0.85rem">Error: ${e.message}</div>`;
+  }
+}
+
+function copyMessage(){
+  const msg = document.getElementById('clinic-msg');
+  if(!msg) return;
+  navigator.clipboard.writeText(msg.textContent).then(()=>{
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copy Message';btn.classList.remove('copied');},2000);
+  });
+}
+</script>
+</body>
+</html>
